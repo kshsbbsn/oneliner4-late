@@ -70,6 +70,13 @@ if (line.includes("\n") || line.includes("\r")) {
 if (countSentences(line) !== 1) {
   throw new Error(`Entry must be a single sentence, got ${countSentences(line)}.`);
 }
+// Revision after running the entry once: guard the sayable-in-one-breath
+// budget too, so a future edit cannot quietly bloat the excuse past the
+// eighteen words the joke was tightened to.
+const MAX_WORDS = 20;
+if (wordCount > MAX_WORDS) {
+  throw new Error(`Entry must stay under ${MAX_WORDS} words, got ${wordCount}.`);
+}
 
 const outputPath = "/output/entry.txt";
 mkdirSync(dirname(outputPath), { recursive: true });
